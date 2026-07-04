@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details | AURA Luxury Modern Fashion</title>
+  <meta name="description" content="View detailed product images, fabric specifications, organic manufacturing, care guides, and customer reviews. Customize size, colors, and quantities.">
+  
+  <!-- Icon Libraries -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/product.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div class="loading-screen">
+    <div class="loading-logo">AURA<span>.</span></div>
+    <div class="loading-bar"></div>
+  </div>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="nav-container">
+      <div class="hamburger" id="hamburger"><span style="height:2px;width:100%;background-color:var(--primary);display:block;margin-bottom:5px;"></span><span style="height:2px;width:100%;background-color:var(--primary);display:block;margin-bottom:5px;"></span><span style="height:2px;width:100%;background-color:var(--primary);display:block;"></span></div>
+      <a href="index.html" class="nav-logo">AURA<span>.</span></a>
+      <nav class="nav-links">
+        <div class="nav-item"><a href="index.html">Home</a></div>
+        <div class="nav-item">
+          <a href="shop.html">Shop</a>
+          <!-- Mega Menu -->
+          <div class="mega-menu">
+            <div class="mega-column">
+              <h4>New Arrivals</h4>
+              <ul>
+                <li><a href="shop.html?new=true">Latest Drop</a></li>
+                <li><a href="shop.html?category=Women">Women's Knitwear</a></li>
+                <li><a href="shop.html?category=Men">Men's Tailoring</a></li>
+                <li><a href="shop.html?sale=true">Limited Season Sale</a></li>
+              </ul>
+            </div>
+            <div class="mega-column">
+              <h4>Departments</h4>
+              <ul>
+                <li><a href="shop.html?category=Women">Women</a></li>
+                <li><a href="shop.html?category=Men">Men</a></li>
+                <li><a href="shop.html?category=Kids">Kids</a></li>
+                <li><a href="shop.html?category=Accessories">Accessories</a></li>
+              </ul>
+            </div>
+            <div class="mega-column">
+              <h4>Support</h4>
+              <ul>
+                <li><a href="order-tracking.html">Track Order</a></li>
+                <li><a href="faq.html">FAQ Accordion</a></li>
+                <li><a href="contact.html">Get in Touch</a></li>
+                <li><a href="about.html">Our Story</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item"><a href="shop.html?new=true">New Arrivals</a></div>
+        <div class="nav-item"><a href="about.html">About</a></div>
+        <div class="nav-item"><a href="blog.html">Journal</a></div>
+        <div class="nav-item"><a href="contact.html">Contact</a></div>
+      </nav>
+      <div class="nav-icons">
+        <button class="icon-btn" id="theme-toggle"><i class="ri-moon-line"></i></button>
+        <button class="icon-btn" id="search-btn"><i class="ri-search-line"></i></button>
+        <a href="wishlist.html" class="icon-btn">
+          <i class="ri-heart-line"></i>
+          <span class="icon-badge" id="wishlist-badge" style="display: none;">0</span>
+        </a>
+        <a href="cart.html" class="icon-btn">
+          <i class="ri-shopping-bag-line"></i>
+          <span class="icon-badge" id="cart-badge" style="display: none;">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-menu-overlay"></div>
+  <div class="mobile-menu" id="mobile-menu">
+    <button class="mobile-menu-close" id="mobile-menu-close"><i class="ri-close-line"></i></button>
+    <nav class="mobile-nav-links">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="blog.html">Journal</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+
+  <!-- Search Modal Overlay -->
+  <div class="search-modal" id="search-modal">
+    <span class="search-close" id="search-close"><i class="ri-close-line"></i></span>
+    <div class="search-content">
+      <form action="shop.html" method="GET">
+        <div class="search-input-wrapper">
+          <input type="text" name="q" placeholder="SEARCH CAMPAIGNS...">
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Product Detail Section -->
+  <section class="section" style="padding-top: 140px; background-color: var(--bg);">
+    <div class="container">
+      <div class="product-detail-grid">
+        
+        <!-- Left Column: Gallery Media -->
+        <div class="product-gallery-wrapper">
+          <div class="product-main-img-wrapper" style="overflow: hidden; background-color: var(--card-bg); border-radius: var(--radius-md); border:1px solid var(--border); cursor: zoom-in; position: relative;">
+            <img class="product-main-img" id="product-main-display" src="" alt="Product Main Image" style="width:100%; transition: transform 0.1s ease-out; transform-origin: center center;">
+          </div>
+          
+          <div class="product-thumbnails-grid" id="product-thumbnails-container" style="display: flex; gap: 15px; margin-top: 15px;">
+            <!-- Loaded dynamically by JS -->
+          </div>
+        </div>
+        
+        <!-- Right Column: Product Configurations -->
+        <div class="product-config-wrapper">
+          <span class="product-brand-tag" id="detail-brand" style="font-size:0.75rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--accent); display:block; margin-bottom:10px; font-weight:600;"></span>
+          <h1 class="product-detail-title" id="detail-title" style="font-size:2.8rem; font-weight:300; margin-bottom:15px;"></h1>
+          
+          <div class="product-rating-box" style="display:flex; align-items:center; gap:10px; margin-bottom:20px;">
+            <div class="stars" id="detail-stars"></div>
+            <span style="font-size:0.85rem; color:var(--text-muted);" id="detail-rating-label"></span>
+          </div>
+          
+          <div class="product-price-box" style="font-size:1.6rem; margin-bottom:30px;">
+            <span class="product-price" id="detail-price" style="font-weight:500;"></span>
+            <span class="product-oldprice" id="detail-oldprice" style="text-decoration:line-through; color:var(--text-muted); font-size:1.2rem; margin-left:15px;"></span>
+          </div>
+          
+          <p class="product-detail-desc" id="detail-desc" style="color:var(--text-muted); font-size:0.95rem; line-height:1.8; margin-bottom:35px;"></p>
+          
+          <!-- Configuration attributes -->
+          <div class="product-config-options">
+            <!-- Colors -->
+            <div class="option-group">
+              <span class="option-label" style="font-size:0.8rem; text-transform:uppercase; font-weight:600; letter-spacing:0.1em; display:block; margin-bottom:10px;">Select Color</span>
+              <div class="option-selectors" id="detail-colors" style="display:flex; gap:10px;"></div>
+            </div>
+            
+            <!-- Sizes -->
+            <div class="option-group" style="margin-top:25px;">
+              <span class="option-label" style="font-size:0.8rem; text-transform:uppercase; font-weight:600; letter-spacing:0.1em; display:block; margin-bottom:10px;">Select Size</span>
+              <div class="option-selectors" id="detail-sizes" style="display:flex; gap:10px;"></div>
+            </div>
+          </div>
+          
+          <!-- Actions -->
+          <div class="product-purchase-box" style="display:flex; gap:15px; margin-top:40px; align-items:center;">
+            <div class="quantity-control">
+              <button class="qty-btn" onclick="adjustProductQty(-1)">-</button>
+              <input type="number" class="qty-input" id="detail-qty" value="1" min="1" readonly>
+              <button class="qty-btn" onclick="adjustProductQty(1)">+</button>
+            </div>
+            
+            <button class="btn btn-primary ripple" id="detail-add-cart-btn" style="flex-grow:1;" onclick="addCurrentProductToCart()">Add to Bag</button>
+            
+            <button class="action-circle-btn" id="detail-wishlist-btn" onclick="toggleCurrentProductWishlist()" style="border:1px solid var(--border); background:var(--card-bg); width:50px; height:50px;"><i class="ri-heart-line"></i></button>
+          </div>
+          
+          <div class="product-detail-extra" style="margin-top:40px; border-top:1px solid var(--border); padding-top:25px; display:flex; gap:30px; font-size:0.85rem; color:var(--text-muted);">
+            <span><i class="ri-refresh-line"></i> 14 Days Return</span>
+            <span><i class="ri-shield-check-line"></i> Authentic Designer</span>
+            <span><i class="ri-truck-line"></i> Free over $300</span>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Specs & Reviews Tabs -->
+  <section class="section" style="background-color: var(--card-bg); border-top:1px solid var(--border);">
+    <div class="container">
+      <div class="product-tabs" style="border-bottom:1px solid var(--border); display:flex; gap:40px; margin-bottom:40px;">
+        <button class="tab-btn active" onclick="switchProductTab(this, 'specs-tab')">Specifications</button>
+        <button class="tab-btn" onclick="switchProductTab(this, 'reviews-tab')">Reviews (<span id="detail-reviews-count">0</span>)</button>
+      </div>
+      
+      <!-- Tab Content: Specs -->
+      <div class="tab-content active" id="specs-tab">
+        <table class="specs-table" id="detail-specs-table">
+          <!-- Loaded dynamically -->
+        </table>
+      </div>
+      
+      <!-- Tab Content: Reviews -->
+      <div class="tab-content" id="reviews-tab">
+        <div class="reviews-feed" id="detail-reviews-feed">
+          <!-- Loaded dynamically -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Products -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal reveal-up">
+        <span class="section-subtitle">Discover More</span>
+        <h2 class="section-title">Related Products</h2>
+      </div>
+      
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px;" class="products-grid" id="related-products-grid"></div>
+    </div>
+  </section>
+
+  <!-- Recently Viewed Products -->
+  <section class="section" style="background-color: var(--card-bg); border-top: 1px solid var(--border);">
+    <div class="container">
+      <div class="section-header reveal reveal-up">
+        <span class="section-subtitle">Your Browsing History</span>
+        <h2 class="section-title">Recently Viewed</h2>
+      </div>
+      
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px;" class="products-grid" id="recently-viewed-grid"></div>
+    </div>
+  </section>
+
+  <!-- Sticky Bottom Purchase Card -->
+  <div class="sticky-purchase-card" id="sticky-purchase">
+    <div class="sticky-card-container">
+      <div class="sticky-product-details">
+        <img id="sticky-thumb" src="" alt="Sticky Thumbnail">
+        <div>
+          <h5 id="sticky-title">Product Title</h5>
+          <span id="sticky-price">$0.00</span>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-sm ripple" onclick="addCurrentProductToCart()">Add to Bag</button>
+    </div>
+  </div>
+
+  <!-- Premium Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <h3>AURA<span>.</span></h3>
+          <p>Elevating design and luxury fashion twills since 2026. Minimal aesthetics combined with bespoke garment design systems.</p>
+        </div>
+        <div class="footer-column">
+          <h4>Departments</h4>
+          <div class="footer-links">
+            <a href="shop.html?category=Women">Women</a>
+            <a href="shop.html?category=Men">Men</a>
+            <a href="shop.html?category=Kids">Kids</a>
+            <a href="shop.html?category=Accessories">Accessories</a>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h4>Account</h4>
+          <div class="footer-links">
+            <a href="login.html">Sign In</a>
+            <a href="register.html">Register</a>
+            <a href="account.html">My Orders</a>
+            <a href="wishlist.html">Wishlist</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copyright">&copy; 2026 AURA Inc. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" class="back-to-top" id="back-to-top"><i class="ri-arrow-up-line"></i></a>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/shop.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/animations.js"></script>
+  
+  <script>
+    let currentProduct = null;
+    let selectedColor = '';
+    let selectedSize = '';
+    
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      let prodId = parseInt(urlParams.get('id')) || 1;
+      
+      currentProduct = window.PRODUCTS.find(p => p.id === prodId);
+      if (!currentProduct) {
+        currentProduct = window.PRODUCTS[0]; // fallback
+      }
+      
+      // Load Product Info into DOM
+      document.title = `${currentProduct.name} | AURA Luxury Modern Fashion`;
+      document.querySelector('#detail-brand').textContent = currentProduct.brand;
+      document.querySelector('#detail-title').textContent = currentProduct.name;
+      document.querySelector('#detail-desc').textContent = currentProduct.description;
+      document.querySelector('#detail-price').textContent = `$${currentProduct.price.toFixed(2)}`;
+      
+      if (currentProduct.oldPrice) {
+        document.querySelector('#detail-oldprice').textContent = `$${currentProduct.oldPrice.toFixed(2)}`;
+      } else {
+        document.querySelector('#detail-oldprice').style.display = 'none';
+      }
+      
+      // Set main display image
+      const mainImg = document.querySelector('#product-main-display');
+      mainImg.setAttribute('src', currentProduct.image);
+      mainImg.setAttribute('data-zoom', currentProduct.image);
+      
+      // Render thumbnails
+      const thumbsContainer = document.querySelector('#product-thumbnails-container');
+      const galleryImages = [currentProduct.image, currentProduct.hoverImage || currentProduct.image];
+      
+      thumbsContainer.innerHTML = galleryImages.map((img, i) => `
+        <a href="#" class="product-thumb ${i === 0 ? 'active' : ''}" data-large="${img}">
+          <img src="${img}" alt="Thumbnail ${i+1}">
+        </a>
+      `).join('');
+      
+      // Render rating stars
+      let starsHTML = '';
+      const fullStars = Math.floor(currentProduct.rating);
+      for (let i = 1; i <= 5; i++) {
+        starsHTML += `<i class="ri-star-line ${i <= fullStars ? 'active' : ''}"></i>`;
+      }
+      document.querySelector('#detail-stars').innerHTML = starsHTML;
+      document.querySelector('#detail-rating-label').textContent = `${currentProduct.rating} / 5.0 Rating`;
+      
+      // Render color attributes
+      const colorsContainer = document.querySelector('#detail-colors');
+      selectedColor = currentProduct.colors[0];
+      colorsContainer.innerHTML = currentProduct.colors.map((c, i) => `
+        <button class="color-option ${i === 0 ? 'active' : ''}" style="background-color: ${c}; width:28px; height:28px; border-radius:50%; border:1px solid var(--border);" data-color="${c}"></button>
+      `).join('');
+      
+      colorsContainer.querySelectorAll('.color-option').forEach(btn => {
+        btn.addEventListener('click', () => {
+          colorsContainer.querySelectorAll('.color-option').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          selectedColor = btn.getAttribute('data-color');
+        });
+      });
+      
+      // Render size attributes
+      const sizesContainer = document.querySelector('#detail-sizes');
+      selectedSize = currentProduct.sizes[0];
+      sizesContainer.innerHTML = currentProduct.sizes.map((s, i) => `
+        <button class="size-option ${i === 0 ? 'active' : ''}" data-size="${s}">${s}</button>
+      `).join('');
+      
+      sizesContainer.querySelectorAll('.size-option').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sizesContainer.querySelectorAll('.size-option').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          selectedSize = btn.getAttribute('data-size');
+        });
+      });
+      
+      // Set wishlist icon state
+      updateWishlistButtonUI();
+      
+      // Specs Table
+      const specsTable = document.querySelector('#detail-specs-table');
+      specsTable.innerHTML = Object.entries(currentProduct.specs).map(([key, val]) => `
+        <tr>
+          <th>${key}</th>
+          <td>${val}</td>
+        </tr>
+      `).join('');
+      
+      // Reviews Feed
+      document.querySelector('#detail-reviews-count').textContent = currentProduct.reviews.length;
+      const reviewsFeed = document.querySelector('#detail-reviews-feed');
+      if (currentProduct.reviews.length === 0) {
+        reviewsFeed.innerHTML = `<p style="color:var(--text-muted); font-size:0.9rem; font-style:italic;">No reviews yet for this product.</p>`;
+      } else {
+        reviewsFeed.innerHTML = currentProduct.reviews.map(r => {
+          let revStars = '';
+          for (let i = 1; i <= 5; i++) {
+            revStars += `<i class="ri-star-line ${i <= r.rating ? 'active' : ''}"></i>`;
+          }
+          return `
+            <div class="review-item" style="border-bottom: 1px solid var(--border); padding: 25px 0;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <h5 style="font-family:var(--font-body); font-weight:600; font-size:0.95rem;">${r.author}</h5>
+                <span style="font-size:0.75rem; color:var(--text-muted);">${r.date}</span>
+              </div>
+              <div class="stars" style="margin-bottom:10px;">${revStars}</div>
+              <p style="font-size:0.9rem; color:var(--text-muted); line-height:1.7;">"${r.comment}"</p>
+            </div>
+          `;
+        }).join('');
+      }
+      
+      // Render Related Products
+      const relatedGrid = document.querySelector('#related-products-grid');
+      const relatedItems = window.PRODUCTS.filter(p => p.category === currentProduct.category && p.id !== currentProduct.id).slice(0, 4);
+      relatedGrid.innerHTML = relatedItems.map(p => createProductCardHTML(p)).join('');
+      
+      // Track recently viewed items
+      trackRecentlyViewed(currentProduct.id);
+      
+      // Initialize gallery functions
+      if (typeof initProductGallery === 'function') {
+        initProductGallery();
+      }
+      
+      // Sticky card setups
+      initStickyPurchaseCard();
+      
+      // Reveal items
+      if (typeof initScrollReveal === 'function') {
+        initScrollReveal();
+      }
+    });
+    
+    function adjustProductQty(val) {
+      const input = document.querySelector('#detail-qty');
+      let cur = parseInt(input.value) || 1;
+      cur += val;
+      if (cur < 1) cur = 1;
+      input.value = cur;
+    }
+    
+    function addCurrentProductToCart() {
+      const qty = parseInt(document.querySelector('#detail-qty').value) || 1;
+      const addBtn = document.querySelector('#detail-add-cart-btn');
+      
+      window.addToCart(currentProduct, qty, selectedColor, selectedSize);
+      
+      // Fly animation
+      if (window.playAddToCartAnim && addBtn) {
+        window.playAddToCartAnim(addBtn, '#cart-badge');
+      }
+    }
+    
+    function toggleCurrentProductWishlist() {
+      const btn = document.querySelector('#detail-wishlist-btn');
+      window.toggleProductWishlist(btn, currentProduct.id);
+      updateWishlistButtonUI();
+    }
+    
+    function updateWishlistButtonUI() {
+      const btn = document.querySelector('#detail-wishlist-btn');
+      if (!btn) return;
+      const icon = btn.querySelector('i');
+      if (window.isItemWishlisted && window.isItemWishlisted(currentProduct.id)) {
+        icon.className = 'ri-heart-fill';
+        icon.style.color = 'var(--danger)';
+      } else {
+        icon.className = 'ri-heart-line';
+        icon.style.color = '';
+      }
+    }
+    
+    function switchProductTab(btn, tabId) {
+      // Toggle button states
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      tabBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      
+      // Toggle content states
+      const tabContents = document.querySelectorAll('.tab-content');
+      tabContents.forEach(c => c.classList.remove('active'));
+      document.querySelector(`#${tabId}`).classList.add('active');
+    }
+    
+    function trackRecentlyViewed(id) {
+      let recent = JSON.parse(localStorage.getItem('recentlyViewed')) || [];
+      recent = recent.filter(item => item !== id); // remove duplicate
+      recent.unshift(id); // add to top
+      recent = recent.slice(0, 4); // keep max 4 items
+      localStorage.setItem('recentlyViewed', JSON.stringify(recent));
+      
+      // Load recently viewed
+      renderRecentlyViewed(recent);
+    }
+    
+    function renderRecentlyViewed(recentIds) {
+      const container = document.querySelector('#recently-viewed-grid');
+      if (!container) return;
+      
+      // filter out current product
+      const ids = recentIds.filter(id => id !== currentProduct.id).slice(0, 4);
+      if (ids.length === 0) {
+        container.closest('.section').style.display = 'none';
+        return;
+      }
+      
+      const items = ids.map(id => window.PRODUCTS.find(p => p.id === id)).filter(Boolean);
+      container.innerHTML = items.map(p => createProductCardHTML(p)).join('');
+    }
+    
+    function initStickyPurchaseCard() {
+      const card = document.querySelector('#sticky-purchase');
+      const trigger = document.querySelector('#detail-add-cart-btn');
+      
+      if (!card || !trigger) return;
+      
+      // Fill sticky card parameters
+      document.querySelector('#sticky-thumb').setAttribute('src', currentProduct.image);
+      document.querySelector('#sticky-title').textContent = currentProduct.name;
+      document.querySelector('#sticky-price').textContent = `$${currentProduct.price.toFixed(2)}`;
+      
+      window.addEventListener('scroll', () => {
+        const triggerRect = trigger.getBoundingClientRect();
+        if (triggerRect.bottom < 0) {
+          card.classList.add('active');
+        } else {
+          card.classList.remove('active');
+        }
+      });
+    }
+  </script>
+</body>
+</html>

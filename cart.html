@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Bag | AURA Luxury Modern Fashion</title>
+  <meta name="description" content="View items in your shopping bag, apply promotional discount codes, calculate regional shipping rates, and checkout securely.">
+  
+  <!-- Icon Libraries -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  
+  <style>
+    /* Cart page specific custom styling */
+    .cart-page-wrapper {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 50px;
+      align-items: start;
+      margin-top: 40px;
+    }
+    
+    .cart-table-container {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .cart-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    
+    .cart-table th, .cart-table td {
+      padding: 20px 25px;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .cart-table th {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    
+    .cart-product-cell {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+    
+    .cart-product-cell img {
+      width: 70px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+    }
+    
+    .cart-product-cell h5 {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin-bottom: 5px;
+    }
+    
+    .cart-product-cell span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: block;
+    }
+    
+    .cart-item-attributes {
+      display: flex;
+      gap: 10px;
+      margin-top: 5px;
+    }
+    
+    .attr-pill {
+      font-size: 0.7rem;
+      background-color: var(--bg);
+      padding: 2px 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    
+    .color-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1px solid #FFFFFF;
+    }
+    
+    .cart-delete-btn {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      transition: var(--transition-fast);
+    }
+    
+    .cart-delete-btn:hover {
+      color: var(--danger);
+    }
+    
+    .summary-box {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .summary-box h4 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 25px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 15px;
+    }
+    
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-bottom: 15px;
+      color: var(--text-muted);
+    }
+    
+    .summary-line.discount {
+      color: var(--success);
+    }
+    
+    .summary-line.total {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-top: 15px;
+    }
+    
+    .summary-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 20px 0;
+    }
+    
+    .coupon-wrapper {
+      display: flex;
+      gap: 10px;
+      margin-top: 25px;
+    }
+    
+    .coupon-wrapper input {
+      flex-grow: 1;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 15px;
+      font-size: 0.85rem;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+    
+    .coupon-wrapper button {
+      padding: 10px 20px;
+      font-size: 0.7rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div class="loading-screen">
+    <div class="loading-logo">AURA<span>.</span></div>
+    <div class="loading-bar"></div>
+  </div>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="nav-container">
+      <div class="hamburger" id="hamburger"><span style="height:2px;width:100%;background-color:var(--primary);display:block;margin-bottom:5px;"></span><span style="height:2px;width:100%;background-color:var(--primary);display:block;margin-bottom:5px;"></span><span style="height:2px;width:100%;background-color:var(--primary);display:block;"></span></div>
+      <a href="index.html" class="nav-logo">AURA<span>.</span></a>
+      <nav class="nav-links">
+        <div class="nav-item"><a href="index.html">Home</a></div>
+        <div class="nav-item"><a href="shop.html">Shop</a></div>
+        <div class="nav-item"><a href="shop.html?new=true">New Arrivals</a></div>
+        <div class="nav-item"><a href="about.html">About</a></div>
+        <div class="nav-item"><a href="blog.html">Journal</a></div>
+        <div class="nav-item"><a href="contact.html">Contact</a></div>
+      </nav>
+      <div class="nav-icons">
+        <button class="icon-btn" id="theme-toggle"><i class="ri-moon-line"></i></button>
+        <button class="icon-btn" id="search-btn"><i class="ri-search-line"></i></button>
+        <a href="wishlist.html" class="icon-btn">
+          <i class="ri-heart-line"></i>
+          <span class="icon-badge" id="wishlist-badge" style="display: none;">0</span>
+        </a>
+        <a href="cart.html" class="icon-btn">
+          <i class="ri-shopping-bag-line"></i>
+          <span class="icon-badge" id="cart-badge" style="display: none;">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-menu-overlay"></div>
+  <div class="mobile-menu" id="mobile-menu">
+    <button class="mobile-menu-close" id="mobile-menu-close"><i class="ri-close-line"></i></button>
+    <nav class="mobile-nav-links">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="blog.html">Journal</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+
+  <!-- Search Modal Overlay -->
+  <div class="search-modal" id="search-modal">
+    <span class="search-close" id="search-close"><i class="ri-close-line"></i></span>
+    <div class="search-content">
+      <form action="shop.html" method="GET">
+        <div class="search-input-wrapper">
+          <input type="text" name="q" placeholder="SEARCH CAMPAIGNS...">
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Page Header -->
+  <section class="section" style="padding-top: 140px; padding-bottom: 20px;">
+    <div class="container">
+      <div class="section-header" style="margin-bottom: 30px;">
+        <span class="section-subtitle">Bag Overview</span>
+        <h1 class="section-title" style="font-size: 2.6rem;">Your Shopping Bag</h1>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cart Content Area -->
+  <section class="section" style="padding-top: 0; background-color: var(--bg);">
+    <div class="container">
+      <div class="cart-page-wrapper">
+        
+        <!-- Cart Table -->
+        <div class="cart-table-container">
+          <table class="cart-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="cart-table-body">
+              <!-- Injected by cart.js -->
+            </tbody>
+          </table>
+        </div>
+        
+        <!-- Summary Sidebar -->
+        <div class="summary-box" id="cart-summary-box">
+          <!-- Injected by cart.js -->
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- Premium Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <h3>AURA<span>.</span></h3>
+          <p>Elevating design and luxury fashion twills since 2026. Minimal aesthetics combined with bespoke garment design systems.</p>
+        </div>
+        <div class="footer-column">
+          <h4>Explore</h4>
+          <div class="footer-links">
+            <a href="shop.html?category=Women">Women</a>
+            <a href="shop.html?category=Men">Men</a>
+            <a href="shop.html?category=Kids">Kids</a>
+            <a href="shop.html?category=Accessories">Accessories</a>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h4>Customer Care</h4>
+          <div class="footer-links">
+            <a href="order-tracking.html">Track Order</a>
+            <a href="faq.html">FAQ Helpdesk</a>
+            <a href="contact.html">Support Hotline</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copyright">&copy; 2026 AURA Inc. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" class="back-to-top" id="back-to-top"><i class="ri-arrow-up-line"></i></a>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/shop.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/animations.js"></script>
+</body>
+</html>

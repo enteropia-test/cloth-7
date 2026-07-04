@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Tracking | AURA Luxury Modern Fashion</title>
+  
+  <!-- Icon Libraries -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  
+  <style>
+    .tracking-wrapper {
+      max-width: 800px;
+      margin: 140px auto 80px;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 40px;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .tracking-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 25px;
+      margin-bottom: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    
+    /* Tracking Status Progress Bar */
+    .tracking-timeline {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+      margin-bottom: 50px;
+      padding: 0 10px;
+    }
+    
+    .tracking-timeline::before {
+      content: '';
+      position: absolute;
+      top: 15px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: var(--border);
+      z-index: 1;
+    }
+    
+    .tracking-timeline-progress {
+      position: absolute;
+      top: 15px;
+      left: 0;
+      width: 60%; /* Represents current status Shipped */
+      height: 2px;
+      background-color: var(--accent);
+      z-index: 2;
+    }
+    
+    .timeline-node {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--text-muted);
+      width: 80px;
+      text-align: center;
+    }
+    
+    .timeline-node-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: var(--secondary);
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      transition: var(--transition-smooth);
+    }
+    
+    .timeline-node.active {
+      color: var(--primary);
+      font-weight: 600;
+    }
+    
+    .timeline-node.active .timeline-node-circle {
+      border-color: var(--accent);
+      background-color: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 0 10px rgba(201, 162, 39, 0.4);
+    }
+    
+    .timeline-node.completed {
+      color: var(--success);
+    }
+    
+    .timeline-node.completed .timeline-node-circle {
+      border-color: var(--success);
+      background-color: var(--success);
+      color: #FFFFFF;
+    }
+    
+    .tracking-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      background-color: var(--bg);
+      border-radius: var(--radius-sm);
+      padding: 25px;
+      border: 1px solid var(--border);
+    }
+    
+    .tracking-meta-grid div h5 {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+    
+    .tracking-meta-grid div p {
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div class="loading-screen">
+    <div class="loading-logo">AURA<span>.</span></div>
+    <div class="loading-bar"></div>
+  </div>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="nav-container">
+      <div class="hamburger" id="hamburger"><span style="height:2px;width:100%;background-color:var(--primary);display:block;margin-bottom:5px;"></span><span style="height:2px;width:100%;background-color:var(--primary);display:block;margin-bottom:5px;"></span><span style="height:2px;width:100%;background-color:var(--primary);display:block;"></span></div>
+      <a href="index.html" class="nav-logo">AURA<span>.</span></a>
+      <nav class="nav-links">
+        <div class="nav-item"><a href="index.html">Home</a></div>
+        <div class="nav-item"><a href="shop.html">Shop</a></div>
+        <div class="nav-item"><a href="shop.html?new=true">New Arrivals</a></div>
+        <div class="nav-item"><a href="about.html">About</a></div>
+        <div class="nav-item"><a href="blog.html">Journal</a></div>
+        <div class="nav-item"><a href="contact.html">Contact</a></div>
+      </nav>
+      <div class="nav-icons">
+        <button class="icon-btn" id="theme-toggle"><i class="ri-moon-line"></i></button>
+        <a href="wishlist.html" class="icon-btn"><i class="ri-heart-line"></i></a>
+        <a href="cart.html" class="icon-btn"><i class="ri-shopping-bag-line"></i></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu-overlay"></div>
+  <div class="mobile-menu" id="mobile-menu">
+    <button class="mobile-menu-close" id="mobile-menu-close"><i class="ri-close-line"></i></button>
+    <nav class="mobile-nav-links">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="blog.html">Journal</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+
+  <!-- Tracking Portal Card -->
+  <main class="container">
+    <div class="tracking-wrapper reveal reveal-up">
+      <div class="tracking-header">
+        <div>
+          <h2 style="font-size: 1.6rem; font-weight: 450;" id="track-id-title">Order Status</h2>
+          <span style="font-size: 0.8rem; color: var(--text-muted);">Est. Delivery: July 08, 2026</span>
+        </div>
+        <a href="account.html" class="btn btn-outline" style="padding: 10px 20px; font-size: 0.7rem;">Return to Account</a>
+      </div>
+      
+      <!-- Visual Timeline -->
+      <div class="tracking-timeline">
+        <div class="tracking-timeline-progress"></div>
+        
+        <div class="timeline-node completed">
+          <div class="timeline-node-circle"><i class="ri-check-line"></i></div>
+          <span>Ordered</span>
+        </div>
+        
+        <div class="timeline-node completed">
+          <div class="timeline-node-circle"><i class="ri-check-line"></i></div>
+          <span>Processing</span>
+        </div>
+        
+        <div class="timeline-node active">
+          <div class="timeline-node-circle"><i class="ri-truck-line"></i></div>
+          <span>Shipped</span>
+        </div>
+        
+        <div class="timeline-node">
+          <div class="timeline-node-circle"><i class="ri-home-gear-line"></i></div>
+          <span>Out for Delivery</span>
+        </div>
+        
+        <div class="timeline-node">
+          <div class="timeline-node-circle"><i class="ri-checkbox-circle-line"></i></div>
+          <span>Delivered</span>
+        </div>
+      </div>
+      
+      <!-- Metadata parameters -->
+      <div class="tracking-meta-grid">
+        <div>
+          <h5>Shipping Carrier</h5>
+          <p>DHL Express</p>
+        </div>
+        <div>
+          <h5>Tracking Number</h5>
+          <p>DHL-AUR-832104</p>
+        </div>
+        <div>
+          <h5>Destination</h5>
+          <p>Paris, France</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const id = urlParams.get('order') || '10492';
+      document.querySelector('#track-id-title').textContent = `Order #AUR-${id}-26`;
+    });
+  </script>
+</body>
+</html>

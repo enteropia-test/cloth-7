@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ Helpdesk | AURA Luxury Modern Fashion</title>
+  
+  <!-- Icon Libraries -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  
+  <style>
+    .faq-wrapper {
+      max-width: 800px;
+      margin: 140px auto 80px;
+    }
+    
+    .faq-category-section {
+      margin-bottom: 50px;
+    }
+    
+    .faq-category-section h3 {
+      font-size: 1.4rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 25px;
+      font-weight: 500;
+      color: var(--accent);
+    }
+    
+    .faq-accordion-item {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 15px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .faq-trigger {
+      width: 100%;
+      padding: 22px 30px;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+      background-color: var(--card-bg);
+      transition: background-color 0.3s;
+    }
+    
+    .faq-trigger:hover {
+      background-color: rgba(201, 162, 39, 0.03);
+    }
+    
+    .faq-trigger i {
+      font-size: 1.3rem;
+      transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+      color: var(--accent);
+    }
+    
+    .faq-accordion-item.active .faq-trigger i {
+      transform: rotate(180deg);
+    }
+    
+    .faq-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+      background-color: var(--bg);
+    }
+    
+    .faq-content {
+      padding: 25px 30px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div class="loading-screen">
+    <div class="loading-logo">AURA<span>.</span></div>
+    <div class="loading-bar"></div>
+  </div>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="nav-container">
+      <div class="hamburger" id="hamburger"><span style="height:2px;width:100%;background-color:var(--primary);display:block;margin-bottom:5px;"></span><span style="height:2px;width:100%;background-color:var(--primary);display:block;margin-bottom:5px;"></span><span style="height:2px;width:100%;background-color:var(--primary);display:block;"></span></div>
+      <a href="index.html" class="nav-logo">AURA<span>.</span></a>
+      <nav class="nav-links">
+        <div class="nav-item"><a href="index.html">Home</a></div>
+        <div class="nav-item"><a href="shop.html">Shop</a></div>
+        <div class="nav-item"><a href="shop.html?new=true">New Arrivals</a></div>
+        <div class="nav-item"><a href="about.html">About</a></div>
+        <div class="nav-item"><a href="blog.html">Journal</a></div>
+        <div class="nav-item"><a href="contact.html">Contact</a></div>
+      </nav>
+      <div class="nav-icons">
+        <button class="icon-btn" id="theme-toggle"><i class="ri-moon-line"></i></button>
+        <button class="icon-btn" id="search-btn"><i class="ri-search-line"></i></button>
+        <a href="wishlist.html" class="icon-btn"><i class="ri-heart-line"></i></a>
+        <a href="cart.html" class="icon-btn"><i class="ri-shopping-bag-line"></i></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu-overlay"></div>
+  <div class="mobile-menu" id="mobile-menu">
+    <button class="mobile-menu-close" id="mobile-menu-close"><i class="ri-close-line"></i></button>
+    <nav class="mobile-nav-links">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="blog.html">Journal</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+
+  <!-- FAQ Accordion Layout -->
+  <main class="container">
+    <div class="faq-wrapper">
+      
+      <div class="section-header reveal reveal-up" style="margin-bottom:50px;">
+        <span class="section-subtitle">Help Center</span>
+        <h1 class="section-title" style="font-size: 2.6rem;">Frequently Asked Questions</h1>
+      </div>
+      
+      <!-- Category 1 -->
+      <div class="faq-category-section reveal reveal-up">
+        <h3>Product & Sizing</h3>
+        
+        <div class="faq-accordion-item">
+          <button class="faq-trigger">How do I determine my size? <i class="ri-arrow-down-s-line"></i></button>
+          <div class="faq-panel">
+            <div class="faq-content">
+              Each product features a detailed measurements spec table inside the Specifications tab on its description page. Since AURA garments prioritize relaxed structural silhouettes, we recommend purchasing your standard size for the intended drape, or sizing down if you prefer a closer fit.
+            </div>
+          </div>
+        </div>
+        
+        <div class="faq-accordion-item">
+          <button class="faq-trigger">What fabric sources do you use? <i class="ri-arrow-down-s-line"></i></button>
+          <div class="faq-panel">
+            <div class="faq-content">
+              We weave our garments from premium organic fibers: GOTS-certified organic cotton, certified European linen, and pure Mongolian cashmere. Details on material compositions are listed on each product catalog item.
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Category 2 -->
+      <div class="faq-category-section reveal reveal-up">
+        <h3>Orders & Shipping</h3>
+        
+        <div class="faq-accordion-item">
+          <button class="faq-trigger">What are your shipping rates and times? <i class="ri-arrow-down-s-line"></i></button>
+          <div class="faq-panel">
+            <div class="faq-content">
+              We offer standard flat-rate shipping at $15. Orders exceeding $300 receive free shipping automatically at checkout. Delivery typically takes 3-5 business days via DHL Express.
+            </div>
+          </div>
+        </div>
+        
+        <div class="faq-accordion-item">
+          <button class="faq-trigger">Can I change or cancel my order? <i class="ri-arrow-down-s-line"></i></button>
+          <div class="faq-panel">
+            <div class="faq-content">
+              Orders are dispatched quickly from our Paris warehouse. To request edits or cancellations, contact our styling desk at hotline +33 (0) 1 40 20 50 50 within 1 hour of placement.
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </main>
+
+  <!-- Premium Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;">
+        <span class="footer-copyright">&copy; 2026 AURA Inc. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" class="back-to-top" id="back-to-top"><i class="ri-arrow-up-line"></i></a>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/animations.js"></script>
+  
+  <script>
+    // Accordion expand drawer bindings
+    document.addEventListener('DOMContentLoaded', () => {
+      const items = document.querySelectorAll('.faq-accordion-item');
+      
+      items.forEach(item => {
+        const trigger = item.querySelector('.faq-trigger');
+        const panel = item.querySelector('.faq-panel');
+        
+        trigger.addEventListener('click', () => {
+          const isActive = item.classList.contains('active');
+          
+          // Collapse other drawers
+          items.forEach(otherItem => {
+            otherItem.classList.remove('active');
+            otherItem.querySelector('.faq-panel').style.maxHeight = '0';
+          });
+          
+          if (!isActive) {
+            item.classList.add('active');
+            panel.style.maxHeight = panel.scrollHeight + 'px';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

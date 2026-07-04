@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | AURA Luxury Modern Fashion</title>
+  <meta name="description" content="Read AURA's editorial brand biography, luxury textile philosophies, structural craftsmanship milestones, and sustainability goals.">
+  
+  <!-- Icon Libraries -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  
+  <style>
+    .about-magazine {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      margin-bottom: 100px;
+    }
+    
+    .about-magazine-img {
+      position: relative;
+      height: 600px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .about-magazine-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .philosophy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      margin-bottom: 100px;
+    }
+    
+    .philosophy-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 40px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+    }
+    
+    .philosophy-card i {
+      font-size: 2.5rem;
+      color: var(--accent);
+      margin-bottom: 20px;
+      display: block;
+    }
+    
+    .philosophy-card h4 {
+      font-size: 1.25rem;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    .philosophy-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+    
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto 100px;
+      padding-left: 30px;
+      border-left: 2px solid var(--border);
+    }
+    
+    .timeline-item {
+      position: relative;
+      margin-bottom: 50px;
+    }
+    
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -41px;
+      top: 5px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: var(--secondary);
+      border: 2px solid var(--accent);
+      z-index: 2;
+    }
+    
+    .timeline-year {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    
+    .timeline-title {
+      font-size: 1.15rem;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+    
+    .timeline-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div class="loading-screen">
+    <div class="loading-logo">AURA<span>.</span></div>
+    <div class="loading-bar"></div>
+  </div>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="nav-container">
+      <div class="hamburger" id="hamburger"><span style="height:2px;width:100%;background-color:var(--primary);display:block;margin-bottom:5px;"></span><span style="height:2px;width:100%;background-color:var(--primary);display:block;margin-bottom:5px;"></span><span style="height:2px;width:100%;background-color:var(--primary);display:block;"></span></div>
+      <a href="index.html" class="nav-logo">AURA<span>.</span></a>
+      <nav class="nav-links">
+        <div class="nav-item"><a href="index.html">Home</a></div>
+        <div class="nav-item"><a href="shop.html">Shop</a></div>
+        <div class="nav-item"><a href="shop.html?new=true">New Arrivals</a></div>
+        <div class="nav-item"><a href="about.html">About</a></div>
+        <div class="nav-item"><a href="blog.html">Journal</a></div>
+        <div class="nav-item"><a href="contact.html">Contact</a></div>
+      </nav>
+      <div class="nav-icons">
+        <button class="icon-btn" id="theme-toggle"><i class="ri-moon-line"></i></button>
+        <button class="icon-btn" id="search-btn"><i class="ri-search-line"></i></button>
+        <a href="wishlist.html" class="icon-btn">
+          <i class="ri-heart-line"></i>
+          <span class="icon-badge" id="wishlist-badge" style="display: none;">0</span>
+        </a>
+        <a href="cart.html" class="icon-btn">
+          <i class="ri-shopping-bag-line"></i>
+          <span class="icon-badge" id="cart-badge" style="display: none;">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-menu-overlay"></div>
+  <div class="mobile-menu" id="mobile-menu">
+    <button class="mobile-menu-close" id="mobile-menu-close"><i class="ri-close-line"></i></button>
+    <nav class="mobile-nav-links">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="blog.html">Journal</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+
+  <!-- Search Modal Overlay -->
+  <div class="search-modal" id="search-modal">
+    <span class="search-close" id="search-close"><i class="ri-close-line"></i></span>
+    <div class="search-content">
+      <form action="shop.html" method="GET">
+        <div class="search-input-wrapper">
+          <input type="text" name="q" placeholder="SEARCH CAMPAIGNS...">
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="shop-hero" style="background-color: var(--primary); color: #FFFFFF; padding: 120px 0 60px; text-align: center; position: relative;">
+    <div style="position: absolute; top:0; left:0; width:100%; height:100%; opacity:0.15; background-image: url('https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=1200&q=80'); background-size: cover; background-position: center;"></div>
+    <div class="container" style="position: relative; z-index: 2;">
+      <h1 style="color: #FFFFFF; font-size: 3rem; font-weight: 300; letter-spacing: 0.1em; text-transform: uppercase;">Our Story</h1>
+      <p style="color: rgba(255,255,255,0.7); font-size: 0.95rem; font-weight: 300; margin-top: 10px;">The design values and technical craftsmanship behind the AURA brand.</p>
+    </div>
+  </section>
+
+  <!-- Editorial Biography -->
+  <section class="section" style="background-color: var(--bg);">
+    <div class="container">
+      <div class="about-magazine">
+        <div class="about-magazine-img reveal reveal-left">
+          <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80" alt="Design campaign Studio">
+        </div>
+        <div class="reveal reveal-right">
+          <span style="font-family: var(--font-body); font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 15px;">The Philosophy</span>
+          <h2 style="font-size: 2.8rem; font-weight: 300; margin-bottom: 25px; line-height: 1.2;">Aesthetic Purity & Functional Luxury</h2>
+          <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 20px; font-size: 0.95rem;">Founded in Paris in 2026, AURA was born out of a desire to create a modern sartorial wardrobe. We focus on relaxed structural fits, custom weave systems, and lightweight eco-certified materials designed to adapt to a mobile lifestyle.</p>
+          <p style="color: var(--text-muted); line-height: 1.8; font-size: 0.95rem;">We reject mass manufacturing in favor of small, tailored batches. By collaborating directly with heritage mills in Italy and Portugal, we ensure that every button stitch and seam tape meets bespoke standards.</p>
+        </div>
+      </div>
+      
+      <!-- Philosophy Grids -->
+      <div class="section-header reveal reveal-up">
+        <span class="section-subtitle">Values</span>
+        <h2 class="section-title">Design Foundations</h2>
+      </div>
+      
+      <div class="philosophy-grid">
+        <div class="philosophy-card reveal reveal-up delay-100">
+          <i class="ri-palette-line"></i>
+          <h4>Minimalism</h4>
+          <p>Clean margins, neutral tones, and structured geometries. We design clothes that highlight personality rather than overshadow it.</p>
+        </div>
+        <div class="philosophy-card reveal reveal-up delay-200">
+          <i class="ri-leaf-line"></i>
+          <h4>Eco-Certified Twills</h4>
+          <p>Over 80% of our collection uses GOTS-certified organic cottons, European linens, and recycled wool fibres to protect global eco-systems.</p>
+        </div>
+        <div class="philosophy-card reveal reveal-up delay-300">
+          <i class="ri-hand-coin-line"></i>
+          <h4>Sartorial Excellence</h4>
+          <p>Double blind hem stitching, Italian horn buttons, and tailored canvassing. Every AURA piece is drafted to last generations.</p>
+        </div>
+      </div>
+      
+      <!-- Timeline -->
+      <div class="section-header reveal reveal-up">
+        <span class="section-subtitle">Milestones</span>
+        <h2 class="section-title">Brand History</h2>
+      </div>
+      
+      <div class="timeline">
+        <div class="timeline-item reveal reveal-left">
+          <div class="timeline-year">2026</div>
+          <h4 class="timeline-title">Atelier Foundation</h4>
+          <p class="timeline-desc">AURA sets up its first design space in Paris, launching a capsule collection of 6 silk dress items that sells out in days.</p>
+        </div>
+        <div class="timeline-item reveal reveal-left">
+          <div class="timeline-year">2027</div>
+          <h4 class="timeline-title">Milan Mill Partnership</h4>
+          <p class="timeline-desc">We consolidate agreements with luxury textile weaving mills in Milan to design our signature stretch wool twill and linen blends.</p>
+        </div>
+        <div class="timeline-item reveal reveal-left">
+          <div class="timeline-year">2028</div>
+          <h4 class="timeline-title">Global Digital Portal</h4>
+          <p class="timeline-desc">AURA launches its custom e-commerce interface, bringing premium catalog delivery to clients in over 40 countries.</p>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- Premium Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <h3>AURA<span>.</span></h3>
+          <p>Elevating design and luxury fashion twills since 2026. Minimal aesthetics combined with bespoke garment design systems.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copyright">&copy; 2026 AURA Inc. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" class="back-to-top" id="back-to-top"><i class="ri-arrow-up-line"></i></a>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/animations.js"></script>
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | AURA Luxury Modern Fashion</title>
+  <meta name="description" content="Reach our Paris atelier, schedule bespoke styling consultations, or ask questions about order processing and returns.">
+  
+  <!-- Icon Libraries -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  
+  <style>
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 60px;
+      margin-top: 40px;
+      align-items: start;
+    }
+    
+    .contact-card-box {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 40px;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .contact-item-row {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .contact-icon-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: rgba(201,162,39,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    
+    .contact-item-row h5 {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 5px;
+    }
+    
+    .contact-item-row p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    
+    .form-group label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    .form-group input, .form-group textarea {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 15px;
+      font-size: 0.9rem;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+    
+    .form-group input:focus, .form-group textarea:focus {
+      border-color: var(--accent);
+    }
+    
+    .form-error-msg {
+      font-size: 0.75rem;
+      color: var(--danger);
+      margin-top: 5px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div class="loading-screen">
+    <div class="loading-logo">AURA<span>.</span></div>
+    <div class="loading-bar"></div>
+  </div>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="nav-container">
+      <div class="hamburger" id="hamburger"><span style="height:2px;width:100%;background-color:var(--primary);display:block;margin-bottom:5px;"></span><span style="height:2px;width:100%;background-color:var(--primary);display:block;margin-bottom:5px;"></span><span style="height:2px;width:100%;background-color:var(--primary);display:block;"></span></div>
+      <a href="index.html" class="nav-logo">AURA<span>.</span></a>
+      <nav class="nav-links">
+        <div class="nav-item"><a href="index.html">Home</a></div>
+        <div class="nav-item"><a href="shop.html">Shop</a></div>
+        <div class="nav-item"><a href="shop.html?new=true">New Arrivals</a></div>
+        <div class="nav-item"><a href="about.html">About</a></div>
+        <div class="nav-item"><a href="blog.html">Journal</a></div>
+        <div class="nav-item"><a href="contact.html">Contact</a></div>
+      </nav>
+      <div class="nav-icons">
+        <button class="icon-btn" id="theme-toggle"><i class="ri-moon-line"></i></button>
+        <button class="icon-btn" id="search-btn"><i class="ri-search-line"></i></button>
+        <a href="wishlist.html" class="icon-btn">
+          <i class="ri-heart-line"></i>
+          <span class="icon-badge" id="wishlist-badge" style="display: none;">0</span>
+        </a>
+        <a href="cart.html" class="icon-btn">
+          <i class="ri-shopping-bag-line"></i>
+          <span class="icon-badge" id="cart-badge" style="display: none;">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu-overlay"></div>
+  <div class="mobile-menu" id="mobile-menu">
+    <button class="mobile-menu-close" id="mobile-menu-close"><i class="ri-close-line"></i></button>
+    <nav class="mobile-nav-links">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="blog.html">Journal</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+
+  <!-- Search Overlay -->
+  <div class="search-modal" id="search-modal">
+    <span class="search-close" id="search-close"><i class="ri-close-line"></i></span>
+    <div class="search-content">
+      <form action="shop.html" method="GET">
+        <div class="search-input-wrapper">
+          <input type="text" name="q" placeholder="SEARCH CAMPAIGNS...">
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Cover Hero Section -->
+  <section class="shop-hero" style="background-color: var(--primary); color: #FFFFFF; padding: 120px 0 60px; text-align: center; position: relative;">
+    <div style="position: absolute; top:0; left:0; width:100%; height:100%; opacity:0.1; background-image: url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1200&q=80'); background-size: cover; background-position: center;"></div>
+    <div class="container" style="position: relative; z-index: 2;">
+      <h1 style="color: #FFFFFF; font-size: 3rem; font-weight: 300; letter-spacing: 0.1em; text-transform: uppercase;">Connect With Us</h1>
+      <p style="color: rgba(255,255,255,0.7); font-size: 0.95rem; font-weight: 300; margin-top: 10px;">Schedule styling appointments or request support for orders.</p>
+    </div>
+  </section>
+
+  <!-- Contact Panels -->
+  <section class="section" style="background-color: var(--bg);">
+    <div class="container">
+      <div class="contact-grid">
+        
+        <!-- Info column -->
+        <div class="contact-card-box reveal reveal-left">
+          <h3 style="font-size: 1.5rem; margin-bottom: 30px; font-weight: 450;">Atelier Address</h3>
+          
+          <div class="contact-item-row">
+            <div class="contact-icon-circle"><i class="ri-map-pin-line"></i></div>
+            <div>
+              <h5>Paris Headquarters</h5>
+              <p>42 Rue du Faubourg Saint-Honoré, 75008 Paris, France</p>
+            </div>
+          </div>
+          
+          <div class="contact-item-row">
+            <div class="contact-icon-circle"><i class="ri-phone-line"></i></div>
+            <div>
+              <h5>Client Support Hotline</h5>
+              <p>+33 (0) 1 40 20 50 50<br>Monday to Friday, 9:00 AM - 6:00 PM CET</p>
+            </div>
+          </div>
+          
+          <div class="contact-item-row">
+            <div class="contact-icon-circle"><i class="ri-mail-line"></i></div>
+            <div>
+              <h5>Styling & Press Inquiries</h5>
+              <p>atelier@aura.com<br>press@aura.com</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Form column with live validations -->
+        <div class="contact-card-box reveal reveal-right" style="padding: 40px;">
+          <h3 style="font-size: 1.5rem; margin-bottom: 25px; font-weight: 450;">Send an Inquiry</h3>
+          
+          <form id="contact-form" onsubmit="handleContactSubmit(event)" novalidate>
+            <div class="form-group">
+              <label for="contact-name">Full Name</label>
+              <input type="text" id="contact-name" placeholder="E.g. Evelyn Rose" required>
+              <span class="form-error-msg" id="name-error">Please enter your name.</span>
+            </div>
+            
+            <div class="form-group">
+              <label for="contact-email">Email Address</label>
+              <input type="email" id="contact-email" placeholder="Evelyn@example.com" required>
+              <span class="form-error-msg" id="email-error">Please enter a valid email address.</span>
+            </div>
+            
+            <div class="form-group">
+              <label for="contact-msg">Message</label>
+              <textarea id="contact-msg" rows="5" placeholder="Details about your inquiry..." required></textarea>
+              <span class="form-error-msg" id="msg-error">Message cannot be empty.</span>
+            </div>
+            
+            <button type="submit" class="btn btn-primary ripple" style="width: 100%; margin-top: 15px;">Send Message</button>
+          </form>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- Premium Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;">
+        <span class="footer-copyright">&copy; 2026 AURA Inc. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" class="back-to-top" id="back-to-top"><i class="ri-arrow-up-line"></i></a>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/animations.js"></script>
+  
+  <script>
+    // Live validation logic
+    const form = document.querySelector('#contact-form');
+    const nameInput = document.querySelector('#contact-name');
+    const emailInput = document.querySelector('#contact-email');
+    const msgInput = document.querySelector('#contact-msg');
+    
+    // Bind input listeners
+    nameInput.addEventListener('input', () => validateField(nameInput, '#name-error'));
+    emailInput.addEventListener('input', () => {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const isValid = emailRegex.test(emailInput.value);
+      toggleError(emailInput, '#email-error', !isValid);
+    });
+    msgInput.addEventListener('input', () => validateField(msgInput, '#msg-error'));
+    
+    function validateField(input, errorSelector) {
+      const isEmpty = input.value.trim() === '';
+      toggleError(input, errorSelector, isEmpty);
+      return !isEmpty;
+    }
+    
+    function toggleError(input, selector, isError) {
+      const errorMsg = document.querySelector(selector);
+      if (isError) {
+        errorMsg.style.display = 'block';
+        input.style.borderColor = 'var(--danger)';
+      } else {
+        errorMsg.style.display = 'none';
+        input.style.borderColor = 'var(--border)';
+      }
+    }
+    
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      
+      const isNameValid = validateField(nameInput, '#name-error');
+      
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const isEmailValid = emailRegex.test(emailInput.value);
+      toggleError(emailInput, '#email-error', !isEmailValid);
+      
+      const isMsgValid = validateField(msgInput, '#msg-error');
+      
+      if (isNameValid && isEmailValid && isMsgValid) {
+        showToast("Inquiry sent successfully! Our stylist will respond shortly.", "success");
+        form.reset();
+        
+        // Reset borders
+        [nameInput, emailInput, msgInput].forEach(inp => inp.style.borderColor = 'var(--border)');
+      } else {
+        showToast("Please fix the highlighted errors before submitting.", "danger");
+      }
+    }
+  </script>
+</body>
+</html>

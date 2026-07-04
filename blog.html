@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Journal | AURA Luxury Modern Fashion</title>
+  <meta name="description" content="Read AURA's editorial fashion journal. Essays on capsule wardrobes, organic luxury fabric care, Milan tailoring updates, and style guides.">
+  
+  <!-- Icon Libraries -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  
+  <style>
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      margin-top: 40px;
+    }
+    
+    .blog-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .blog-img {
+      height: 240px;
+      overflow: hidden;
+    }
+    
+    .blog-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition-smooth);
+    }
+    
+    .blog-card:hover .blog-img img {
+      transform: scale(1.05);
+    }
+    
+    .blog-details {
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    
+    .blog-date {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+      display: block;
+      font-weight: 500;
+    }
+    
+    .blog-title {
+      font-size: 1.3rem;
+      font-weight: 450;
+      margin-bottom: 15px;
+      line-height: 1.3;
+    }
+    
+    .blog-title a:hover {
+      color: var(--accent);
+    }
+    
+    .blog-excerpt {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 25px;
+    }
+    
+    .blog-more-btn {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--primary);
+      margin-top: auto;
+      width: fit-content;
+    }
+    
+    .blog-more-btn:hover {
+      color: var(--accent);
+    }
+    
+    .blog-more-btn i {
+      transition: transform 0.25s ease;
+    }
+    
+    .blog-more-btn:hover i {
+      transform: translateX(3px);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div class="loading-screen">
+    <div class="loading-logo">AURA<span>.</span></div>
+    <div class="loading-bar"></div>
+  </div>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="nav-container">
+      <div class="hamburger" id="hamburger"><span style="height:2px;width:100%;background-color:var(--primary);display:block;margin-bottom:5px;"></span><span style="height:2px;width:100%;background-color:var(--primary);display:block;margin-bottom:5px;"></span><span style="height:2px;width:100%;background-color:var(--primary);display:block;"></span></div>
+      <a href="index.html" class="nav-logo">AURA<span>.</span></a>
+      <nav class="nav-links">
+        <div class="nav-item"><a href="index.html">Home</a></div>
+        <div class="nav-item"><a href="shop.html">Shop</a></div>
+        <div class="nav-item"><a href="shop.html?new=true">New Arrivals</a></div>
+        <div class="nav-item"><a href="about.html">About</a></div>
+        <div class="nav-item"><a href="blog.html">Journal</a></div>
+        <div class="nav-item"><a href="contact.html">Contact</a></div>
+      </nav>
+      <div class="nav-icons">
+        <button class="icon-btn" id="theme-toggle"><i class="ri-moon-line"></i></button>
+        <button class="icon-btn" id="search-btn"><i class="ri-search-line"></i></button>
+        <a href="wishlist.html" class="icon-btn">
+          <i class="ri-heart-line"></i>
+          <span class="icon-badge" id="wishlist-badge" style="display: none;">0</span>
+        </a>
+        <a href="cart.html" class="icon-btn">
+          <i class="ri-shopping-bag-line"></i>
+          <span class="icon-badge" id="cart-badge" style="display: none;">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-menu-overlay"></div>
+  <div class="mobile-menu" id="mobile-menu">
+    <button class="mobile-menu-close" id="mobile-menu-close"><i class="ri-close-line"></i></button>
+    <nav class="mobile-nav-links">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="blog.html">Journal</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+
+  <!-- Search Overlay -->
+  <div class="search-modal" id="search-modal">
+    <span class="search-close" id="search-close"><i class="ri-close-line"></i></span>
+    <div class="search-content">
+      <form action="shop.html" method="GET">
+        <div class="search-input-wrapper">
+          <input type="text" name="q" placeholder="SEARCH CAMPAIGNS...">
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Cover Hero Section -->
+  <section class="shop-hero" style="background-color: var(--primary); color: #FFFFFF; padding: 120px 0 60px; text-align: center; position: relative;">
+    <div style="position: absolute; top:0; left:0; width:100%; height:100%; opacity:0.1; background-image: url('https://images.unsplash.com/photo-1505022610485-0249ba5b3675?auto=format&fit=crop&w=1200&q=80'); background-size: cover; background-position: center;"></div>
+    <div class="container" style="position: relative; z-index: 2;">
+      <h1 style="color: #FFFFFF; font-size: 3rem; font-weight: 300; letter-spacing: 0.1em; text-transform: uppercase;">The Journal</h1>
+      <p style="color: rgba(255,255,255,0.7); font-size: 0.95rem; font-weight: 300; margin-top: 10px;">Essays on sartorial design, fabric engineering, and curated lifestyle.</p>
+    </div>
+  </section>
+
+  <!-- Editorial Articles -->
+  <section class="section" style="background-color: var(--bg);">
+    <div class="container">
+      <div class="blog-grid">
+        
+        <!-- Post 1 -->
+        <article class="blog-card reveal reveal-up delay-100">
+          <div class="blog-img">
+            <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=500&q=80" alt="Fabric care">
+          </div>
+          <div class="blog-details">
+            <span class="blog-date">June 24, 2026</span>
+            <h3 class="blog-title"><a href="#">Caring for Organic Cashmeres</a></h3>
+            <p class="blog-excerpt">Discover details about delicate washing, cashmere storage, and comb techniques to maintain soft textures for generations.</p>
+            <a href="#" class="blog-more-btn">Read Article <i class="ri-arrow-right-line"></i></a>
+          </div>
+        </article>
+        
+        <!-- Post 2 -->
+        <article class="blog-card reveal reveal-up delay-200">
+          <div class="blog-img">
+            <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=500&q=80" alt="Capsule wardrobe">
+          </div>
+          <div class="blog-details">
+            <span class="blog-date">May 18, 2026</span>
+            <h3 class="blog-title"><a href="#">Constructing a Capsule Wardrobe</a></h3>
+            <p class="blog-excerpt">Learn the art of wardrobe editing. A step-by-step editorial guide on selecting 12 neutral matching essentials.</p>
+            <a href="#" class="blog-more-btn">Read Article <i class="ri-arrow-right-line"></i></a>
+          </div>
+        </article>
+        
+        <!-- Post 3 -->
+        <article class="blog-card reveal reveal-up delay-300">
+          <div class="blog-img">
+            <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=500&q=80" alt="Milan mill">
+          </div>
+          <div class="blog-details">
+            <span class="blog-date">April 02, 2026</span>
+            <h3 class="blog-title"><a href="#">Inside the Milanese Mills</a></h3>
+            <p class="blog-excerpt">We take you behind the scenes of our weaving mills in Milan, exploring how organic flax is transformed into luxury linen.</p>
+            <a href="#" class="blog-more-btn">Read Article <i class="ri-arrow-right-line"></i></a>
+          </div>
+        </article>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- Premium Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;">
+        <span class="footer-copyright">&copy; 2026 AURA Inc. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" class="back-to-top" id="back-to-top"><i class="ri-arrow-up-line"></i></a>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/animations.js"></script>
+</body>
+</html>

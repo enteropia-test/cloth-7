@@ -1,0 +1,132 @@
+/* Product Detail specific styles */
+
+.product-detail-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+/* Gallery thumbnails */
+.product-thumbnails-grid a {
+  width: 75px;
+  height: 95px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  display: block;
+}
+
+.product-thumbnails-grid a img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.3s;
+}
+
+.product-thumbnails-grid a:hover, .product-thumbnails-grid a.active {
+  border-color: var(--accent);
+}
+
+.product-thumbnails-grid a.active img {
+  opacity: 0.7;
+}
+
+/* Tab Panels */
+.tab-btn {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+  padding: 15px 0;
+  border-bottom: 2px solid transparent;
+  transition: var(--transition-fast);
+}
+
+.tab-btn:hover, .tab-btn.active {
+  color: var(--primary);
+  border-bottom-color: var(--accent);
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+  animation: fadeInEffect 0.5s ease;
+}
+
+/* Specs Table */
+.specs-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.specs-table th, .specs-table td {
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.specs-table th {
+  width: 250px;
+  color: var(--accent);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+}
+
+/* Sticky Bottom Purchase Box */
+.sticky-purchase-card {
+  position: fixed;
+  bottom: -100px;
+  left: 0;
+  width: 100%;
+  background-color: var(--secondary);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -5px 25px rgba(0, 0, 0, 0.05);
+  padding: 15px 40px;
+  z-index: 998;
+  transition: bottom 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.sticky-purchase-card.active {
+  bottom: 0;
+}
+
+.sticky-card-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sticky-product-details {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.sticky-product-details img {
+  width: 40px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.sticky-product-details h5 {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.sticky-product-details span {
+  font-size: 0.8rem;
+  color: var(--accent);
+  font-weight: 600;
+}

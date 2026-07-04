@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop | AURA Luxury Modern Fashion</title>
+  <meta name="description" content="Browse AURA's premium catalog. Filter through designer sweaters, wrap silks, tailored blazers, leather boots, and bags by brand, color, size, and price.">
+  
+  <!-- Icon Libraries -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div class="loading-screen">
+    <div class="loading-logo">AURA<span>.</span></div>
+    <div class="loading-bar"></div>
+  </div>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="nav-container">
+      <div class="hamburger" id="hamburger"><span style="height:2px;width:100%;background-color:var(--primary);display:block;margin-bottom:5px;"></span><span style="height:2px;width:100%;background-color:var(--primary);display:block;margin-bottom:5px;"></span><span style="height:2px;width:100%;background-color:var(--primary);display:block;"></span></div>
+      <a href="index.html" class="nav-logo">AURA<span>.</span></a>
+      <nav class="nav-links">
+        <div class="nav-item"><a href="index.html">Home</a></div>
+        <div class="nav-item">
+          <a href="shop.html">Shop</a>
+          <!-- Mega Menu -->
+          <div class="mega-menu">
+            <div class="mega-column">
+              <h4>New Arrivals</h4>
+              <ul>
+                <li><a href="shop.html?new=true">Latest Drop</a></li>
+                <li><a href="shop.html?category=Women">Women's Knitwear</a></li>
+                <li><a href="shop.html?category=Men">Men's Tailoring</a></li>
+                <li><a href="shop.html?sale=true">Limited Season Sale</a></li>
+              </ul>
+            </div>
+            <div class="mega-column">
+              <h4>Departments</h4>
+              <ul>
+                <li><a href="shop.html?category=Women">Women</a></li>
+                <li><a href="shop.html?category=Men">Men</a></li>
+                <li><a href="shop.html?category=Kids">Kids</a></li>
+                <li><a href="shop.html?category=Accessories">Accessories</a></li>
+              </ul>
+            </div>
+            <div class="mega-column">
+              <h4>Collections</h4>
+              <ul>
+                <li><a href="shop.html?brand=Dior">Dior Campaign</a></li>
+                <li><a href="shop.html?brand=COS">COS Minimalist</a></li>
+                <li><a href="shop.html?brand=Calvin+Klein">Calvin Klein Essentials</a></li>
+                <li><a href="shop.html?brand=Gucci">Gucci Sartorial</a></li>
+              </ul>
+            </div>
+            <div class="mega-column">
+              <h4>Support</h4>
+              <ul>
+                <li><a href="order-tracking.html">Track Order</a></li>
+                <li><a href="faq.html">FAQ Accordion</a></li>
+                <li><a href="contact.html">Get in Touch</a></li>
+                <li><a href="about.html">Our Story</a></li>
+              </ul>
+            </div>
+            <div class="mega-featured">
+              <img src="assets/images/collections/lookbook_cover.png" alt="Featured Lookbook">
+              <div class="mega-featured-overlay">
+                <span>Lookbook 2026</span>
+                <h5>Sartorial Tailoring</h5>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item"><a href="shop.html?new=true">New Arrivals</a></div>
+        <div class="nav-item"><a href="about.html">About</a></div>
+        <div class="nav-item"><a href="blog.html">Journal</a></div>
+        <div class="nav-item"><a href="contact.html">Contact</a></div>
+      </nav>
+      <div class="nav-icons">
+        <button class="icon-btn" id="theme-toggle"><i class="ri-moon-line"></i></button>
+        <button class="icon-btn" id="search-btn"><i class="ri-search-line"></i></button>
+        <a href="wishlist.html" class="icon-btn">
+          <i class="ri-heart-line"></i>
+          <span class="icon-badge" id="wishlist-badge" style="display: none;">0</span>
+        </a>
+        <a href="cart.html" class="icon-btn">
+          <i class="ri-shopping-bag-line"></i>
+          <span class="icon-badge" id="cart-badge" style="display: none;">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-menu-overlay"></div>
+  <div class="mobile-menu" id="mobile-menu">
+    <button class="mobile-menu-close" id="mobile-menu-close"><i class="ri-close-line"></i></button>
+    <nav class="mobile-nav-links">
+      <a href="index.html" class="clickable">Home</a>
+      <a href="shop.html" class="clickable">Shop</a>
+      <a href="shop.html?category=Men" class="clickable">Men</a>
+      <a href="shop.html?category=Women" class="clickable">Women</a>
+      <a href="shop.html?category=Kids" class="clickable">Kids</a>
+      <a href="about.html" class="clickable">About</a>
+      <a href="blog.html" class="clickable">Journal</a>
+      <a href="contact.html" class="clickable">Contact</a>
+    </nav>
+  </div>
+
+  <!-- Search Modal Overlay -->
+  <div class="search-modal" id="search-modal">
+    <span class="search-close" id="search-close"><i class="ri-close-line"></i></span>
+    <div class="search-content">
+      <form action="shop.html" method="GET">
+        <div class="search-input-wrapper">
+          <input type="text" name="q" placeholder="SEARCH CAMPAIGNS..." autocomplete="off">
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Shop Cover Hero Section -->
+  <section class="shop-hero" style="background-color: var(--primary); color: #FFFFFF; padding: 120px 0 60px; text-align: center; position: relative;">
+    <div style="position: absolute; top:0; left:0; width:100%; height:100%; opacity:0.1; background-image: url('https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1200&q=80'); background-size: cover; background-position: center;"></div>
+    <div class="container" style="position: relative; z-index: 2;">
+      <h1 style="color: #FFFFFF; font-size: 3rem; font-weight: 300; letter-spacing: 0.1em; text-transform: uppercase;">Discover Luxury</h1>
+      <p style="color: rgba(255,255,255,0.7); font-size: 0.95rem; font-weight: 300; margin-top: 10px;">Filter through refined tailoring, silks, and custom knitwear items.</p>
+    </div>
+  </section>
+
+  <!-- Shop Content Page Section -->
+  <section class="section" style="background-color: var(--bg);">
+    <div class="container">
+      <div class="shop-page-wrapper">
+        
+        <!-- Sidebar Filters -->
+        <aside class="shop-sidebar">
+          
+          <!-- Search Widget -->
+          <div class="widget">
+            <h4 class="widget-title">Search</h4>
+            <div class="widget-search">
+              <input type="text" id="filter-search" placeholder="Type keywords...">
+              <button onclick="applyFilters()"><i class="ri-search-line"></i></button>
+            </div>
+          </div>
+          
+          <!-- Category Widget -->
+          <div class="widget">
+            <h4 class="widget-title">Category</h4>
+            <ul class="widget-categories">
+              <li><button class="cat-btn active" data-category="all" onclick="selectFilterCategory(this, 'all')">All Products</button></li>
+              <li><button class="cat-btn" data-category="Women" onclick="selectFilterCategory(this, 'Women')">Women</button></li>
+              <li><button class="cat-btn" data-category="Men" onclick="selectFilterCategory(this, 'Men')">Men</button></li>
+              <li><button class="cat-btn" data-category="Kids" onclick="selectFilterCategory(this, 'Kids')">Kids</button></li>
+              <li><button class="cat-btn" data-category="Accessories" onclick="selectFilterCategory(this, 'Accessories')">Accessories</button></li>
+            </ul>
+          </div>
+          
+          <!-- Brand Widget -->
+          <div class="widget">
+            <h4 class="widget-title">Brands</h4>
+            <div class="widget-checkboxes">
+              <label class="checkbox-container">COS
+                <input type="checkbox" name="brand-filter" value="COS" onchange="applyFilters()">
+                <span class="checkmark"></span>
+              </label>
+              <label class="checkbox-container">Dior
+                <input type="checkbox" name="brand-filter" value="Dior" onchange="applyFilters()">
+                <span class="checkmark"></span>
+              </label>
+              <label class="checkbox-container">Zara
+                <input type="checkbox" name="brand-filter" value="Zara" onchange="applyFilters()">
+                <span class="checkmark"></span>
+              </label>
+              <label class="checkbox-container">Gucci
+                <input type="checkbox" name="brand-filter" value="Gucci" onchange="applyFilters()">
+                <span class="checkmark"></span>
+              </label>
+              <label class="checkbox-container">Nike
+                <input type="checkbox" name="brand-filter" value="Nike" onchange="applyFilters()">
+                <span class="checkmark"></span>
+              </label>
+              <label class="checkbox-container">Calvin Klein
+                <input type="checkbox" name="brand-filter" value="Calvin Klein" onchange="applyFilters()">
+                <span class="checkmark"></span>
+              </label>
+            </div>
+          </div>
+          
+          <!-- Price Widget -->
+          <div class="widget">
+            <h4 class="widget-title">Price Range</h4>
+            <div class="price-slider-wrapper">
+              <input type="range" id="price-range" min="0" max="2000" value="2000" step="50" oninput="updatePriceIndicator(this.value)">
+              <div class="price-indicators" style="display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-muted); margin-top: 10px;">
+                <span>$0</span>
+                <span id="price-max-label">Up to $2000</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Size Widget -->
+          <div class="widget">
+            <h4 class="widget-title">Sizes</h4>
+            <div class="widget-sizes">
+              <button class="size-bubble" data-size="XS" onclick="toggleFilterSize(this, 'XS')">XS</button>
+              <button class="size-bubble" data-size="S" onclick="toggleFilterSize(this, 'S')">S</button>
+              <button class="size-bubble" data-size="M" onclick="toggleFilterSize(this, 'M')">M</button>
+              <button class="size-bubble" data-size="L" onclick="toggleFilterSize(this, 'L')">L</button>
+              <button class="size-bubble" data-size="XL" onclick="toggleFilterSize(this, 'XL')">XL</button>
+            </div>
+          </div>
+          
+          <!-- Colors Widget -->
+          <div class="widget">
+            <h4 class="widget-title">Colors</h4>
+            <div class="widget-colors" style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <button class="color-bubble" data-color="#111111" style="background-color:#111111; width:28px; height:28px; border-radius:50%; border:1px solid var(--border);" onclick="toggleFilterColor(this, '#111111')" title="Black"></button>
+              <button class="color-bubble" data-color="#FFFFFF" style="background-color:#FFFFFF; width:28px; height:28px; border-radius:50%; border:1px solid var(--border);" onclick="toggleFilterColor(this, '#FFFFFF')" title="White"></button>
+              <button class="color-bubble" data-color="#C9A227" style="background-color:#C9A227; width:28px; height:28px; border-radius:50%; border:1px solid var(--border);" onclick="toggleFilterColor(this, '#C9A227')" title="Gold"></button>
+              <button class="color-bubble" data-color="#E5E7EB" style="background-color:#E5E7EB; width:28px; height:28px; border-radius:50%; border:1px solid var(--border);" onclick="toggleFilterColor(this, '#E5E7EB')" title="Grey"></button>
+              <button class="color-bubble" data-color="#EF4444" style="background-color:#EF4444; width:28px; height:28px; border-radius:50%; border:1px solid var(--border);" onclick="toggleFilterColor(this, '#EF4444')" title="Red"></button>
+            </div>
+          </div>
+          
+          <!-- Rating Widget -->
+          <div class="widget">
+            <h4 class="widget-title">Customer Rating</h4>
+            <ul class="widget-categories">
+              <li><button class="cat-btn" data-rating="5" onclick="selectFilterRating(this, 5)"><i class="ri-star-fill" style="color:var(--accent);"></i> 5.0 Rating</button></li>
+              <li><button class="cat-btn" data-rating="4" onclick="selectFilterRating(this, 4)"><i class="ri-star-fill" style="color:var(--accent);"></i> 4.0 & Up</button></li>
+              <li><button class="cat-btn" data-rating="0" onclick="selectFilterRating(this, 0)">Show All</button></li>
+            </ul>
+          </div>
+          
+        </aside>
+        
+        <!-- Shop Catalog Section -->
+        <main class="shop-catalog">
+          
+          <!-- Sorting and Grid toolbar -->
+          <div class="catalog-toolbar">
+            <div class="toolbar-results">
+              Showing <span id="toolbar-count">0</span> matching items
+            </div>
+            
+            <div class="toolbar-actions">
+              <div class="sort-selector">
+                <select id="sort-by" onchange="applyFilters()">
+                  <option value="featured">Featured Catalog</option>
+                  <option value="price-low">Price: Low to High</option>
+                  <option value="price-high">Price: High to Low</option>
+                  <option value="rating">Top Rated</option>
+                </select>
+              </div>
+              
+              <div class="layout-toggles">
+                <button class="layout-btn active" id="grid-toggle-btn" onclick="toggleLayout('grid')"><i class="ri-grid-fill"></i></button>
+                <button class="layout-btn" id="list-toggle-btn" onclick="toggleLayout('list')"><i class="ri-list-check"></i></button>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Active filter tags -->
+          <div class="active-tags" id="active-tags-container"></div>
+          
+          <!-- Product card container -->
+          <div class="shop-products-grid" id="catalog-products-grid">
+            <!-- Rendered by JS -->
+          </div>
+          
+          <!-- Pagination -->
+          <div class="pagination" id="catalog-pagination">
+            <!-- Paginated links injected by JS -->
+          </div>
+          
+        </main>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- Premium Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <h3>AURA<span>.</span></h3>
+          <p>Elevating design and luxury fashion twills since 2026. Minimal aesthetics combined with bespoke garment design systems.</p>
+        </div>
+        <div class="footer-column">
+          <h4>Collections</h4>
+          <div class="footer-links">
+            <a href="shop.html?category=Women">Women</a>
+            <a href="shop.html?category=Men">Men</a>
+            <a href="shop.html?category=Kids">Kids</a>
+            <a href="shop.html?category=Accessories">Accessories</a>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h4>Support</h4>
+          <div class="footer-links">
+            <a href="order-tracking.html">Track Order</a>
+            <a href="faq.html">FAQ Helpdesk</a>
+            <a href="about.html">Our Story</a>
+            <a href="contact.html">Hotline</a>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h4>Account</h4>
+          <div class="footer-links">
+            <a href="login.html">Sign In</a>
+            <a href="register.html">Register</a>
+            <a href="account.html">My Orders</a>
+            <a href="wishlist.html">Wishlist</a>
+          </div>
+        </div>
+        <div class="footer-newsletter">
+          <h4>Join AURA</h4>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); showToast('Subscribed.', 'success'); this.reset();">
+            <input type="email" placeholder="EMAIL ADDRESS" required>
+            <button type="submit" class="newsletter-submit"><i class="ri-arrow-right-line"></i></button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copyright">&copy; 2026 AURA Inc. All rights reserved.</span>
+        <div class="footer-payments"><i class="ri-visa-line"></i><i class="ri-mastercard-line"></i><i class="ri-paypal-line"></i></div>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" class="back-to-top" id="back-to-top"><i class="ri-arrow-up-line"></i></a>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/shop.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/animations.js"></script>
+  
+  <script>
+    // Catalog Filtering logic binds
+    let activeCategory = 'all';
+    let selectedBrands = [];
+    let selectedSizes = [];
+    let selectedColors = [];
+    let activeRating = 0;
+    let maxPrice = 2000;
+    let currentLayout = 'grid';
+    let currentPage = 1;
+    const itemsPerPage = 6;
+    
+    document.addEventListener('DOMContentLoaded', () => {
+      // Check query params
+      const urlParams = new URLSearchParams(window.location.search);
+      const categoryParam = urlParams.get('category');
+      const brandParam = urlParams.get('brand');
+      const queryParam = urlParams.get('q');
+      const isNewParam = urlParams.get('new');
+      const isSaleParam = urlParams.get('sale');
+      
+      if (categoryParam) {
+        activeCategory = categoryParam;
+        // set active sidebar btn
+        const btns = document.querySelectorAll('.widget-categories .cat-btn');
+        btns.forEach(btn => {
+          if(btn.getAttribute('data-category') === categoryParam) {
+            btns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+          }
+        });
+      }
+      
+      if (brandParam) {
+        selectedBrands.push(brandParam);
+        const checkboxes = document.querySelectorAll('input[name="brand-filter"]');
+        checkboxes.forEach(cb => {
+          if (cb.value === brandParam) cb.checked = true;
+        });
+      }
+      
+      if (queryParam) {
+        const filterSearch = document.querySelector('#filter-search');
+        if (filterSearch) filterSearch.value = queryParam;
+      }
+      
+      if (isNewParam === 'true') {
+        // filter new
+      }
+      
+      applyFilters();
+    });
+    
+    function updatePriceIndicator(val) {
+      maxPrice = parseInt(val);
+      document.querySelector('#price-max-label').textContent = `Up to $${val}`;
+      applyFilters();
+    }
+    
+    function selectFilterCategory(btn, cat) {
+      const btns = document.querySelectorAll('.widget-categories .cat-btn');
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCategory = cat;
+      currentPage = 1;
+      applyFilters();
+    }
+    
+    function toggleFilterSize(btn, size) {
+      btn.classList.toggle('active');
+      const index = selectedSizes.indexOf(size);
+      if (index > -1) {
+        selectedSizes.splice(index, 1);
+      } else {
+        selectedSizes.push(size);
+      }
+      currentPage = 1;
+      applyFilters();
+    }
+    
+    function toggleFilterColor(btn, color) {
+      btn.classList.toggle('active');
+      // add scale glow
+      if(btn.classList.contains('active')) {
+        btn.style.boxShadow = '0 0 0 2px var(--accent)';
+      } else {
+        btn.style.boxShadow = '';
+      }
+      
+      const index = selectedColors.indexOf(color);
+      if (index > -1) {
+        selectedColors.splice(index, 1);
+      } else {
+        selectedColors.push(color);
+      }
+      currentPage = 1;
+      applyFilters();
+    }
+    
+    function selectFilterRating(btn, rating) {
+      activeRating = rating;
+      currentPage = 1;
+      applyFilters();
+    }
+    
+    function toggleLayout(type) {
+      currentLayout = type;
+      document.querySelector('#grid-toggle-btn').classList.toggle('active', type === 'grid');
+      document.querySelector('#list-toggle-btn').classList.toggle('active', type === 'list');
+      
+      const gridContainer = document.querySelector('#catalog-products-grid');
+      if (gridContainer) {
+        gridContainer.className = type === 'grid' ? 'shop-products-grid' : 'shop-products-list';
+      }
+    }
+    
+    function applyFilters() {
+      // Read sidebar brands checkboxes
+      const brandCbs = document.querySelectorAll('input[name="brand-filter"]:checked');
+      selectedBrands = Array.from(brandCbs).map(cb => cb.value);
+      
+      // Read search keywords
+      const searchKeywords = document.querySelector('#filter-search').value.toLowerCase().trim();
+      
+      // Filter list
+      let filtered = window.PRODUCTS.filter(product => {
+        // 1. Search Query
+        if (searchKeywords && !product.name.toLowerCase().includes(searchKeywords) && !product.brand.toLowerCase().includes(searchKeywords)) {
+          return false;
+        }
+        
+        // 2. Category
+        if (activeCategory !== 'all' && product.category !== activeCategory) {
+          return false;
+        }
+        
+        // 3. Brands
+        if (selectedBrands.length > 0 && !selectedBrands.includes(product.brand)) {
+          return false;
+        }
+        
+        // 4. Sizes
+        if (selectedSizes.length > 0) {
+          const matchSize = product.sizes.some(s => selectedSizes.includes(s));
+          if (!matchSize) return false;
+        }
+        
+        // 5. Colors
+        if (selectedColors.length > 0) {
+          const matchColor = product.colors.some(c => selectedColors.includes(c));
+          if (!matchColor) return false;
+        }
+        
+        // 6. Price
+        if (product.price > maxPrice) {
+          return false;
+        }
+        
+        // 7. Rating
+        if (activeRating > 0 && product.rating < activeRating) {
+          return false;
+        }
+        
+        return true;
+      });
+      
+      // Sorting
+      const sortBy = document.querySelector('#sort-by').value;
+      if (sortBy === 'price-low') {
+        filtered.sort((a,b) => a.price - b.price);
+      } else if (sortBy === 'price-high') {
+        filtered.sort((a,b) => b.price - a.price);
+      } else if (sortBy === 'rating') {
+        filtered.sort((a,b) => b.rating - a.rating);
+      }
+      
+      // Update count label
+      document.querySelector('#toolbar-count').textContent = filtered.length;
+      
+      // Slice for pagination
+      renderActiveFilterTags();
+      paginateAndRender(filtered);
+    }
+    
+    function renderActiveFilterTags() {
+      const container = document.querySelector('#active-tags-container');
+      if (!container) return;
+      container.innerHTML = '';
+      
+      let tagsHTML = '';
+      
+      if (activeCategory !== 'all') {
+        tagsHTML += `<span class="active-tag">${activeCategory} <i class="ri-close-line" onclick="clearCategoryFilter()"></i></span>`;
+      }
+      
+      selectedBrands.forEach(b => {
+        tagsHTML += `<span class="active-tag">${b} <i class="ri-close-line" onclick="clearBrandFilter('${b}')"></i></span>`;
+      });
+      
+      selectedSizes.forEach(s => {
+        tagsHTML += `<span class="active-tag">Size ${s} <i class="ri-close-line" onclick="clearSizeFilter('${s}')"></i></span>`;
+      });
+      
+      selectedColors.forEach(c => {
+        const colorName = c === '#111111' ? 'Black' : c === '#FFFFFF' ? 'White' : c === '#C9A227' ? 'Gold' : c === '#E5E7EB' ? 'Grey' : 'Red';
+        tagsHTML += `<span class="active-tag">${colorName} <i class="ri-close-line" onclick="clearColorFilter('${c}')"></i></span>`;
+      });
+      
+      if (activeRating > 0) {
+        tagsHTML += `<span class="active-tag">${activeRating}.0+ Stars <i class="ri-close-line" onclick="clearRatingFilter()"></i></span>`;
+      }
+      
+      if (maxPrice < 2000) {
+        tagsHTML += `<span class="active-tag">Under $${maxPrice} <i class="ri-close-line" onclick="clearPriceFilter()"></i></span>`;
+      }
+      
+      if (tagsHTML) {
+        container.innerHTML = tagsHTML + `<button class="clear-all-tags-btn" onclick="clearAllFilters()">Clear All</button>`;
+      }
+    }
+    
+    // Clear helpers
+    function clearCategoryFilter() {
+      const defaultBtn = document.querySelector('.widget-categories button[data-category="all"]');
+      if (defaultBtn) selectFilterCategory(defaultBtn, 'all');
+    }
+    function clearBrandFilter(b) {
+      const cb = document.querySelector(`input[name="brand-filter"][value="${b}"]`);
+      if (cb) {
+        cb.checked = false;
+        applyFilters();
+      }
+    }
+    function clearSizeFilter(s) {
+      const btn = document.querySelector(`.size-bubble[data-size="${s}"]`);
+      if (btn) toggleFilterSize(btn, s);
+    }
+    function clearColorFilter(c) {
+      const btn = document.querySelector(`.color-bubble[data-color="${c}"]`);
+      if (btn) toggleFilterColor(btn, c);
+    }
+    function clearPriceFilter() {
+      const slider = document.querySelector('#price-range');
+      if (slider) {
+        slider.value = 2000;
+        updatePriceIndicator(2000);
+      }
+    }
+    function clearRatingFilter() {
+      activeRating = 0;
+      applyFilters();
+    }
+    function clearAllFilters() {
+      activeCategory = 'all';
+      selectedBrands = [];
+      selectedSizes = [];
+      selectedColors = [];
+      activeRating = 0;
+      maxPrice = 2000;
+      
+      // Reset DOM elements
+      document.querySelector('#filter-search').value = '';
+      const catBtns = document.querySelectorAll('.widget-categories .cat-btn');
+      catBtns.forEach(b => b.classList.remove('active'));
+      catBtns[0].classList.add('active');
+      
+      document.querySelectorAll('input[name="brand-filter"]:checked').forEach(cb => cb.checked = false);
+      document.querySelectorAll('.size-bubble.active').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.color-bubble.active').forEach(b => {
+        b.classList.remove('active');
+        b.style.boxShadow = '';
+      });
+      document.querySelector('#price-range').value = 2000;
+      document.querySelector('#price-max-label').textContent = 'Up to $2000';
+      
+      applyFilters();
+    }
+    
+    function paginateAndRender(items) {
+      const grid = document.querySelector('#catalog-products-grid');
+      const pageCount = Math.ceil(items.length / itemsPerPage);
+      
+      if (currentPage > pageCount) currentPage = Math.max(1, pageCount);
+      
+      const start = (currentPage - 1) * itemsPerPage;
+      const slicedItems = items.slice(start, start + itemsPerPage);
+      
+      if (slicedItems.length === 0) {
+        grid.innerHTML = `
+          <div style="text-align:center; grid-column: 1 / -1; padding: 60px 0;">
+            <i class="ri-search-eye-line" style="font-size:3rem; color:var(--accent); margin-bottom:15px; display:block;"></i>
+            <h3>No products match your filter criteria.</h3>
+            <p style="color:var(--text-muted); font-size:0.9rem; margin-top:5px;">Try loosening filters or search queries.</p>
+          </div>
+        `;
+        document.querySelector('#catalog-pagination').innerHTML = '';
+        return;
+      }
+      
+      // Render cards
+      grid.innerHTML = slicedItems.map(p => {
+        if (currentLayout === 'list') {
+          // list layout render helper
+          return createListCardHTML(p);
+        }
+        return createProductCardHTML(p);
+      }).join('');
+      
+      // Build pagination links
+      buildPaginationHTML(pageCount);
+      
+      // Trigger observers
+      if (typeof initScrollReveal === 'function') {
+        initScrollReveal();
+      }
+    }
+    
+    function buildPaginationHTML(pageCount) {
+      const pagContainer = document.querySelector('#catalog-pagination');
+      if (pageCount <= 1) {
+        pagContainer.innerHTML = '';
+        return;
+      }
+      
+      let html = '';
+      html += `<button onclick="changePage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}><i class="ri-arrow-left-s-line"></i></button>`;
+      
+      for (let i = 1; i <= pageCount; i++) {
+        html += `<button class="${currentPage === i ? 'active' : ''}" onclick="changePage(${i})">${i}</button>`;
+      }
+      
+      html += `<button onclick="changePage(${currentPage + 1})" ${currentPage === pageCount ? 'disabled' : ''}><i class="ri-arrow-right-s-line"></i></button>`;
+      
+      pagContainer.innerHTML = html;
+    }
+    
+    function changePage(page) {
+      currentPage = page;
+      applyFilters();
+      window.scrollTo({ top: 250, behavior: 'smooth' });
+    }
+    
+    function createListCardHTML(product) {
+      const isWishlisted = isItemWishlisted(product.id);
+      const heartIconClass = isWishlisted ? 'ri-heart-fill' : 'ri-heart-line';
+      const heartActiveColor = isWishlisted ? 'style="color: var(--danger);"' : '';
+      
+      let starsHTML = '';
+      const fullStars = Math.floor(product.rating);
+      for (let i = 1; i <= 5; i++) {
+        starsHTML += `<i class="ri-star-line ${i <= fullStars ? 'active' : ''}"></i>`;
+      }
+      
+      return `
+        <div class="product-list-card reveal reveal-up" data-id="${product.id}">
+          <div class="list-image">
+            <a href="product.html?id=${product.id}">
+              <img src="${product.image}" alt="${product.name}">
+            </a>
+          </div>
+          <div class="list-details">
+            <span class="product-brand">${product.brand}</span>
+            <h3 class="product-name"><a href="product.html?id=${product.id}">${product.name}</a></h3>
+            <div class="stars" style="margin: 10px 0;">${starsHTML}</div>
+            <p class="list-description" style="font-size:0.85rem; color:var(--text-muted); margin-bottom:15px; max-width:500px;">${product.description}</p>
+            <div class="product-price-wrapper" style="font-size:1.15rem; margin-bottom:20px;">
+              <span class="product-price">$${product.price}</span>
+              ${product.oldPrice ? `<span class="product-oldprice">$${product.oldPrice}</span>` : ''}
+            </div>
+            <div style="display:flex; gap:10px;">
+              <button class="btn btn-primary btn-sm" onclick="quickAddToCart(this, ${product.id})">Add to Cart</button>
+              <button class="btn btn-outline btn-sm" onclick="openQuickView(${product.id})">Quick View</button>
+              <button class="btn btn-outline btn-sm" onclick="toggleProductWishlist(this, ${product.id})"><i class="${heartIconClass}" ${heartActiveColor}></i></button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
